@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add User</title>
+<meta charset="utf-8" />
+
+<style>
+
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2e1065, #4c1d95, #6d28d9);
+}
+
+/* Center container */
+.container {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Card */
+.card {
+    background:#f3e8ff;
+    padding:40px;
+    width:450px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0px 20px 60px rgba(124,58,237,0.3);
+}
+
+/* Title */
+.card h2 {
+    color:#4c1d95;
+    margin-bottom:10px;
+}
+
+/* Subtitle */
+.subtitle {
+    font-size:14px;
+    color:#6d28d9;
+    margin-bottom:20px;
+}
+
+/* SUCCESS MESSAGE */
+.success {
+    background: linear-gradient(135deg, #bbf7d0, #86efac);
+    color:#065f46;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-weight:600;
+    text-align:left;
+}
+
+/* Inputs */
+input, select {
+    width:90%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    background:#ede9fe;
+}
+
+/* Button */
+button {
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#7c3aed,#a78bfa);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover {
+    transform:translateY(-2px);
+}
+
+/* Back */
+.back {
+    display:block;
+    margin-top:15px;
+    color:#4c1d95;
+    text-decoration:none;
+}
+
+/* Info Box */
+.info {
+    background:#ede9fe;
+    color:#4c1d95;
+    padding:10px;
+    border-radius:10px;
+    font-size:13px;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>➕ Add New User</h2>
+
+        <form action="{% url 'AddUserAction' %}" method="post">
+            {% csrf_token %}
+
+            <input type="text" name="t1" placeholder="Username" required>
+            <input type="password" name="t2" placeholder="Password" required>
+            <input type="text" name="t3" placeholder="Contact Number" required>
+            <input type="email" name="t4" placeholder="Email" required>
+
+            <select name="t5">
+                <option>HR</option>
+                <option>IT</option>
+                <option>Finance</option>
+                <option>Marketing</option>
+                <option>Operations</option>
+            </select>
+
+            <!-- INFO -->
+            <div class="info">
+                ☁️ Domain will be assigned automatically based on department
+            </div>
+
+                  <!-- SUCCESS MESSAGE -->
+        {% if data %}
+            <div class="success">
+                {{ data|safe }}
+            </div>
+        {% endif %} 
+        
+            <button type="submit">🚀 Create User</button>
+        </form>
+
+     
+
+        <a href="{% url 'AdminScreen' %}" class="back">← Back to Dashboard</a>
+
+    </div>
+</div>
+
+</body>
+</html>

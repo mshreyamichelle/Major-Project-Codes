@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+build/
+dist/
+*.log
+*.class
+*.jar
+*.war
+.idea/
+.vscode/
+*.zip

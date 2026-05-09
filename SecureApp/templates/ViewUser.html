@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Users</title>
+<meta charset="utf-8" />
+
+<style>
+
+/* 🌌 Background */
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2e1065, #4c1d95, #6d28d9);
+}
+
+/* Container */
+.container {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Card */
+.card {
+    background:#f3e8ff;
+    padding:40px;
+    width:90%;
+    max-width:1000px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow: 0px 20px 60px rgba(124, 58, 237, 0.4);
+}
+
+/* Title */
+.card h2 {
+    color:#4c1d95;
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+/* Table */
+table {
+    width:100%;
+    border-collapse:collapse;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Table header */
+th {
+    padding:14px;
+    background: linear-gradient(90deg, #7c3aed, #8b5cf6);
+    color:white;
+    font-weight:600;
+}
+
+/* Table data */
+td {
+    padding:12px;
+    background:#ede9fe;
+    color:#1f2937;
+}
+
+/* Row hover ✨ */
+tr:hover td {
+    background:#c4b5fd;
+    transition:0.3s;
+}
+
+/* Button */
+.btn {
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 25px;
+    border-radius:10px;
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.3);
+}
+
+.iot {
+    background:#7c3aed;
+    color:white;
+    padding:5px 10px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>📋 View Users</h2>
+
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Domain</th>
+                <th>IoT ID</th>
+            </tr>
+
+            {{ data|safe }}
+
+        </table>
+
+        {% if data %}
+        <a href="{% url 'AdminScreen' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

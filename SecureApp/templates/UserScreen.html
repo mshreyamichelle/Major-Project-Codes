@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Dashboard</title>
+<meta charset="utf-8" />
+
+<style>
+
+/* 🌌 Background */
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2e1065, #4c1d95, #6d28d9);
+}
+
+/* Center Layout */
+.container {
+    text-align:center;
+    padding-top:60px;
+}
+
+/* Title */
+.title {
+    color:white;
+    font-size:32px;
+    font-weight:600;
+}
+
+.subtitle {
+    color:#ddd6fe;
+    margin-bottom:30px;
+}
+
+/* Card */
+.card {
+    background:#f3e8ff;
+    padding:40px;
+    width:500px;
+    margin:auto;
+    border-radius:20px;
+    box-shadow:0px 20px 60px rgba(124,58,237,0.3);
+}
+
+/* Buttons */
+.btn {
+    display:block;
+    margin:12px auto;
+    padding:14px;
+    width:80%;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    color:white;
+    transition:0.3s;
+}
+
+/* Colors */
+.upload { background:#7c3aed; }
+.request{ background:#6366f1; }
+.viewrequests{ background:#7c3aed; }
+.access { background:#6366f1; }
+.graph {  background:#7c3aed; }
+.logout { background:#ef4444; }
+
+/* Hover */
+.btn:hover {
+    transform:translateY(-2px);
+    box-shadow:0px 10px 20px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 👑 Title -->
+    <div class="title">👤 {{ data }}</div>
+    <div class="subtitle">Manage your data securely</div>
+
+    <!-- 💜 Card -->
+    <div class="card">
+
+        <a href="{% url 'UploadData' %}" class="btn upload">
+            📤 Upload & Share Data
+        </a>
+
+        <a href="{% url 'RequestData' %}" class="btn request">
+            📡 Request Data
+        </a>
+
+        <a href="{% url 'ViewRequests' %}" class="btn viewrequests">
+            📩 View Requests
+        </a>
+
+        <a href="{% url 'AccessData' %}" class="btn access">
+            🔐 Access Shared Data
+        </a>
+
+        <a href="{% url 'Graph' %}" class="btn graph">
+            📊 SM2 Latency Graph
+        </a>
+
+        <a href="{% url 'index' %}" class="btn logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

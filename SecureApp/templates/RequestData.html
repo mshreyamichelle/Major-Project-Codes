@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Request Data</title>
+<meta charset="utf-8" />
+
+<style>
+
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2e1065, #4c1d95, #6d28d9);
+}
+
+/* Center */
+.container {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Card */
+.card {
+    background:#f3e8ff;
+    padding:40px;
+    width:400px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0px 20px 60px rgba(124,58,237,0.3);
+}
+
+/* Title */
+.card h2 {
+    color:#4c1d95;
+    margin-bottom:20px;
+}
+
+/* Inputs */
+input {
+    width:90%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    background:#ede9fe;
+}
+
+/* Button */
+button {
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#7c3aed,#a78bfa);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Success / Result */
+.result {
+    margin-top:15px;
+    padding:12px;
+    border-radius:10px;
+    background:#bbf7d0;
+    color:#065f46;
+    font-weight:600;
+}
+
+/* Back */
+.back {
+    display:block;
+    margin-top:15px;
+    color:#4c1d95;
+    text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>📡 Request Data</h2>
+
+        <form action="{% url 'RequestDataAction' %}" method="post">
+            {% csrf_token %}
+
+            <input type="text" name="owner" placeholder="Owner Username" required>
+            <input type="text" name="filename" placeholder="File Name" required>
+
+            <button type="submit">Request Access</button>
+        </form>
+
+        <!-- RESULT MESSAGE -->
+        {% if data %}
+            <div class="result">
+                {{ data|safe }}
+            </div>
+        {% endif %}
+
+        <a href="{% url 'UserScreen' %}" class="back">← Back</a>
+
+    </div>
+</div>
+
+</body>
+</html>

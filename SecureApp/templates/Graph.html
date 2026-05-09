@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SM2 Latency Graph</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #2e1065, #6d28d9);
+    text-align: center;
+    color: white;
+}
+
+.card {
+    background: white;
+    width: 700px;
+    margin: auto;
+    margin-top: 60px;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+img {
+    width: 100%;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>📊 SM2 Data Sharing Latency Graph</h1>
+
+<div class="card">
+    <img src="data:image/png;base64,{{ img }}" />
+</div>
+
+<br>
+
+<a href="{% url 'UserScreen' %}" style="color:white;">
+    ← Back to Dashboard
+</a>
+
+</body>
+</html>

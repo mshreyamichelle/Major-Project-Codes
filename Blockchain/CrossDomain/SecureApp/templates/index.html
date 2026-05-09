@@ -1,0 +1,62 @@
+{% load static %}
+<html>
+<head>
+<title>Cross-Domain Data Sharing</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+</head>
+<style>
+body {
+  background-image: url("{% static 'images/back.jpg' %}");
+}
+</style>
+<body>
+<div class="main">
+  <div class="main_resize">
+    <div class="header">
+      <div class="logo">
+        <h1><span>Secure and Scalable Cross-Domain Data Sharing in Zero-Trust Cloud-Edge-End Environment Based on Sharding Blockchain</span><small></small></h1>
+      </div>
+    </div>
+    <div class="content">
+      <div class="content_bg">
+        <div class="menu_nav">
+          <ul>
+           <ul>
+      <li><a href="{% url 'index' %}"><font size="3" color="black">Home</a></li>
+	  <li><a href="{% url 'AdminLogin' %}"><font size="3" color="black">Admin Login</a></li>
+	     <li><a href="{% url 'UserLogin' %}"><font size="3" color="black">User/Subject Login</a></li>
+	
+   </ul>
+          </ul>
+        </div>
+        <div class="hbg"><img src="{% static 'images/header_images.jpg' %}" width="1020" height="286" alt="" /></div>
+
+		{{ data|safe }}
+
+       <p align="justify"><font size="3" style="font-family: Comic Sans MS" color="black"><center>Abstract-The cloud-edge-end architecture is suitable for many essential scenarios, such as 5G, the Internet of Things (IoT), and mobile edge computing. Under this architecture, cross-domain and
+cross-layer data sharing is commonly in need. Considering crossdomain
+data sharing under the zero-trust model, where each entity
+does not trust the others, existing solutions have certain problems
+regarding security, fairness, scalability, and efficiency. Aiming at
+solving these issues, we conduct the following research. First, a new
+plaintext checkable encryption scheme is constructed,which can be
+used on lightweight IoT devices to verify the ciphertext validity sent
+by a data owner. </center>
+</p>
+
+ <p align="justify"><font size="3" style="font-family: Comic Sans MS" color="black"><center>Second, we propose a new multi-domain cloudedge-
+end architecture based on sharding blockchains and design a
+cross-domain data sharing scheme under the partial trust model to
+achieve security, scalability, and high performance. Third, a crossdomain
+data sharing scheme under the zero trust model is further
+designed, which can ensure the fairness of both parties in data
+sharing. Fourth, we give a formal security definition and analysis of
+cross-domain data sharing. Fifth, we conduct a detailed theoretical
+analysis of the protocol and give an in-depth functional test and
+performance test, including the throughput and latency of data
+sharing policy registration and execution.</center>
+</p>
+ 
+  </body>
+</html>

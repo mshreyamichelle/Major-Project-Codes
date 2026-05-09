@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cross-Domain Data Sharing</title>
+<meta charset="utf-8" />
+
+<style>
+
+/* 🌌 Dark Purple Gradient Background */
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2a0f5d, #4c1d95, #6d28d9);
+    height:100vh;
+}
+
+/* Center everything */
+.container {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* 💜 Lavender Card */
+.card {
+    background: #f3e8ff;
+    padding:50px;
+    width:480px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow: 0px 20px 50px rgba(0,0,0,0.4);
+}
+
+/* Title */
+.card h1 {
+    font-size:26px;
+    font-weight: 700;
+    color:#482183;
+    margin-bottom:10px;
+}
+
+/* Description */
+.card p {
+    font-size:15px;
+    color:#5b5b7a;
+    margin-bottom:30px;
+}
+
+/* Buttons */
+.btn {
+    padding:12px 28px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    margin:10px;
+    display:inline-block;
+    transition:0.3s ease;
+}
+
+/* 👑 Admin (Bold Purple) */
+.btn-admin {
+    background:#7c3aed;
+    color:white;
+}
+
+/* 🌸 User (Soft Lavender) */
+.btn-user {
+    background:#7c3aed;
+    color:white;
+}
+
+/* Hover Effects */
+.btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Extra glow for admin */
+.btn-admin:hover {
+    background:#6d28d9;
+}
+
+/* Subtle hover for user */
+.btn-user:hover {
+    background:#6d28d9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>Cross-Domain Data Sharing</h1>
+
+        <p>
+            A secure system for sharing data across multiple domains 
+            using blockchain technology in cloud-edge environments.
+        </p>
+
+        <a href="{% url 'AdminLogin' %}" class="btn btn-admin">Admin Login</a>
+        <a href="{% url 'UserLogin' %}" class="btn btn-user">User Login</a>
+
+    </div>
+</div>
+
+</body>
+</html>

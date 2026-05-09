@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Data Sharing</title>
+<meta charset="utf-8" />
+
+<style>
+
+/* 🌌 Background */
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2e1065, #4c1d95, #6d28d9);
+}
+
+/* Container */
+.container {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+/* 💜 Card */
+.card {
+    background:#f3e8ff;
+    padding:40px;
+    width:95%;
+    max-width:1100px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0px 20px 60px rgba(124,58,237,0.3);
+}
+
+/* Title */
+.card h2 {
+    color:#4c1d95;
+    margin-bottom:20px;
+}
+
+/* Table */
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+/* Header */
+th {
+    background: linear-gradient(135deg,#7c3aed,#a78bfa);
+    color:white;
+    padding:12px;
+}
+
+/* Cells */
+td {
+    padding:10px;
+    text-align:center;
+    background:#ede9fe;
+    color:#2e1065;
+}
+
+/* Alternate rows */
+tr:nth-child(even) td {
+    background:#ddd6fe;
+}
+
+/* Hover */
+tr:hover td {
+    background:#c4b5fd;
+}
+
+/* Code wrap */
+.code {
+    word-break:break-all;
+    font-size:12px;
+}
+
+/* Back button */
+.back-btn {
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 20px;
+    background:linear-gradient(135deg,#6d28d9,#a78bfa);
+    color:white;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.back-btn:hover {
+    transform:translateY(-2px);
+    box-shadow:0px 8px 20px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>📊 View Data Sharing</h2>
+
+        <table>
+            <tr>
+                <th>Subject Name</th>
+                <th>Filename</th>
+                <th>Policy</th>
+                <th>Verification Code</th>
+                <th>Upload Date</th>
+            </tr>
+
+            {% if data %}
+                {% for row in data %}
+                <tr>
+                    <td>{{ row.0 }}</td>
+                    <td>{{ row.1 }}</td>
+                    <td>{{ row.2 }}</td>
+                    <td class="code">{{ row.3 }}</td>
+                    <td>{{ row.4 }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5">No Data Shared Yet</td>
+                </tr>
+            {% endif %}
+
+        </table>
+
+        <a href="{% url 'AdminScreen' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

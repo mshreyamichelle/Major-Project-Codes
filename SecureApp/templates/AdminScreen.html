@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<meta charset="utf-8" />
+
+<style>
+
+/* 🌌 Background */
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #2e1065, #4c1d95, #6d28d9);
+}
+
+/* 👑 Welcome Section */
+.welcome {
+    text-align:center;
+    margin-top:60px;
+}
+
+.welcome h1 {
+    color:white;
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.welcome p {
+    color:#ddd6fe;
+    font-size:16px;
+}
+
+/* 🧊 Main container */
+.container {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:40px;
+}
+
+/* 💜 Card */
+.card {
+    background:#f3e8ff;
+    padding:40px;
+    width:420px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow: 0px 20px 60px rgba(124, 58, 237, 0.3);
+}
+
+/* Buttons */
+.btn {
+    display:block;
+    margin:15px auto;
+    padding:14px;
+    width:85%;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    color:white;
+    transition:0.3s;
+    font-size:16px;
+}
+
+/* Button styles */
+.add { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+.view { background: linear-gradient(135deg, #6366f1, #818cf8); }
+.data { background: linear-gradient(135deg, #8b5cf6, #c4b5fd); }
+.logout { background: linear-gradient(135deg, #ef4444, #f87171); }
+
+/* Hover effect */
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 👑 Welcome -->
+<div class="welcome">
+    <h1>👑 {{ data|title }}</h1>
+    <p>Manage your system efficiently</p>
+</div>
+
+<!-- 💜 Dashboard Card -->
+<div class="container">
+    <div class="card">
+
+        <a href="{% url 'AddUser' %}" class="btn add">➕ Add New User</a>
+
+        <a href="{% url 'ViewUser' %}" class="btn view">📋 View Users</a>
+
+        <a href="{% url 'ViewData' %}" class="btn data">📊 View Data Sharing</a>
+
+        <a href="{% url 'index' %}" class="btn logout">🚪 Logout</a>
+
+    </div>
+</div>
+
+</body>
+</html>

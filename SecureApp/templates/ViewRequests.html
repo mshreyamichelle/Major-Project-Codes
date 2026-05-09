@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Requests</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #2e1065, #6d28d9);
+    color: white;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    margin-top: 50px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    color: black;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #7c3aed;
+    color: white;
+}
+
+a {
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📩 Incoming Requests</h2>
+
+    <table border="1">
+        <tr>
+            <th>Requester</th>
+            <th>File</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {{ data|safe }}
+    </table>
+
+</div>
+
+</body>
+</html>
